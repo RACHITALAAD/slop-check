@@ -21,7 +21,7 @@ function readInputs(env) {
   const maxScoreText = (env['INPUT_MAX-SCORE'] || '').trim();
   return {
     maxScore: maxScoreText === '' ? null : Number(maxScoreText),
-    comment: (env.INPUT_COMMENT || 'true').trim() !== 'false',
+    comment: (env.INPUT_COMMENT || 'true').trim().toLowerCase() !== 'false',
     annotations: (env.INPUT_ANNOTATIONS || 'true').trim().toLowerCase() !== 'false',
     token: env['INPUT_GITHUB-TOKEN'] || '',
   };

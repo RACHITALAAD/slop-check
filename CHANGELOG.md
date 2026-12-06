@@ -28,6 +28,7 @@ Changelog](https://keepachangelog.com/en/1.1.0/) format.
 - The CLI rejects a base ref supplied with `--staged` or `--all` and exits with code 2
   ([#27](https://github.com/tisankanj/slop-check/pull/27),
   [@rishav-raj-genx](https://github.com/rishav-raj-genx)).
+- The GitHub Action handles the `comment` input case-insensitively, so `false`, `False`, and `FALSE` all disable pull request comments.
 - Tests remove their temporary repositories during teardown
   ([#26](https://github.com/tisankanj/slop-check/pull/26),
   [@chenxiaokeng666-prog](https://github.com/chenxiaokeng666-prog)).

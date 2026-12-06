@@ -155,12 +155,14 @@ test('a timed-out comment request warns and keeps the summary', async (t) => {
   assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8'), /Slop score: 25/);
 });
 
-test('comment: false makes no requests', async (t) => {
-  const { repo, env } = setup(t, { inputs: { INPUT_COMMENT: 'false' } });
-  const { calls, fetchFn } = fakeFetch([]);
-  await quietly(() => runAction({ env, fetchFn, cwd: repo }));
-  assert.equal(calls.length, 0);
-});
+for (const value of ['false', 'False', 'FALSE']) {
+  test(`comment: ${value} makes no requests`, async (t) => {
+    const { repo, env } = setup(t, { inputs: { INPUT_COMMENT: value } });
+    const { calls, fetchFn } = fakeFetch([]);
+    await quietly(() => runAction({ env, fetchFn, cwd: repo }));
+    assert.equal(calls.length, 0);
+  });
+}
 
 test('a score above max-score fails', async (t) => {
   const { repo, env } = setup(t, { inputs: { 'INPUT_MAX-SCORE': '10', INPUT_COMMENT: 'false' } });
@@ -295,11 +297,17 @@ test('prints inline warning annotations for file findings by default', async (t)
   assert.match(output, /^::warning file=b\.js,line=3,title=empty-catch::.+$/m);
 });
 
-test('annotations: false suppresses inline annotations', async (t) => {
-  const { repo, env } = setup(t, { inputs: { INPUT_COMMENT: 'false', INPUT_ANNOTATIONS: 'false' } });
-  const { output } = await captureStdout(() => runAction({ env, fetchFn: fakeFetch([]).fetchFn, cwd: repo }));
-  assert.doesNotMatch(output, /^::warning file=/m);
-});
+for (const value of ['false', 'False', 'FALSE']) {
+  test(`annotations: ${value} suppresses inline annotations`, async (t) => {
+    const { repo, env } = setup(t, {
+      inputs: { INPUT_COMMENT: 'false', INPUT_ANNOTATIONS: value },
+    });
+    const { output } = await captureStdout(() =>
+      runAction({ env, fetchFn: fakeFetch([]).fetchFn, cwd: repo }),
+    );
+    assert.doesNotMatch(output, /^::warning file=/m);
+  });
+}
 
 test('skips commit-message findings when printing annotations', async (t) => {
   const { repo, env } = setup(t, { inputs: { INPUT_COMMENT: 'false' } });
